@@ -1,0 +1,176 @@
+﻿<Window x:Class="MarkManagement.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MarkManagement"
+        mc:Ignorable="d"
+        Title="AdminWindow" Height="450" Width="800" Loaded="Window_Loaded_1">
+    <Grid>
+        <TabControl>
+
+            <!-- TAB 1: USER ACCOUNT -->
+            <TabItem Header="User Accounts">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Form Inputs -->
+                    <StackPanel Orientation="Vertical" Margin="0 0 0 10">
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Username:" Width="80"/>
+                            <TextBox Width="150" Name="txtUsername" ToolTip="Username"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Password:" Width="80"/>
+                            <TextBox Width="150" Name="txtPassword" ToolTip="Username"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Full Name:" Width="80"/>
+                            <TextBox Width="150" Name="txtFullName" ToolTip="Full Name"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Email:" Width="80"/>
+                            <TextBox Width="150" Name="txtEmail" ToolTip="Email"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Role:" Width="80"/>
+                            <ComboBox Width="150" Name="cmbRole" ToolTip="Role">
+                                <ComboBoxItem>Admin</ComboBoxItem>
+                                <ComboBoxItem>Teacher</ComboBoxItem>
+                                <ComboBoxItem>Student</ComboBoxItem>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Button x:Name="btnAddAccount" Content="Add" Width="60" Margin="5" Click="btnAddAccount_Click"/>
+                            <Button x:Name="btnUpdateAccount" Content="Update" Width="60" Margin="5" Click="btnUpdateAccount_Click"/>
+                            <Button x:Name="btnDeleteAccount" Content="Delete" Width="60" Margin="5" Click="btnDeleteAccount_Click"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <TextBox x:Name="txtFullName1" Height="20" TextWrapping="Wrap" Width="127"/>
+                            <Button x:Name="btnSearch" Content="Search" Width="60" Margin="5" Click="btnSearch_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Name="dgUsers" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="User Name" Binding="{Binding Username}"/>
+                            <DataGridTextColumn Header="Password" Binding="{Binding PasswordHash }"/>
+                            <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: SUBJECT -->
+            <TabItem Header="Subjects" RenderTransformOrigin="0.509,9.255">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="19*"/>
+                        <ColumnDefinition Width="755*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Vertical" Margin="0 0 0 10" Grid.ColumnSpan="2">
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Title:" Width="80"/>
+                            <TextBox Width="150" Name="txtSubjectTitle" ToolTip="Subject Title"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Credit:" Width="80"/>
+                            <TextBox Width="80" Name="txtSubjectCredit" ToolTip="Credit"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Description:" Width="80"/>
+                            <TextBox Width="200" Name="txtSubjectDesc" ToolTip="Description"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Button x:Name="btnAddSubject" Content="Add" Width="60" Margin="5" Click="btnAddSubject_Click"/>
+                            <Button x:Name="btnUpdateSubject" Content="Update" Width="60" Margin="5" Click="btnUpdateSubject_Click"/>
+                            <Button x:Name="btnDeleteSubject" Content="Delete" Width="60" Margin="5" Click="btnDeleteSubject_Click"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <TextBox x:Name="txtSubject1" Height="20" TextWrapping="Wrap" Width="127"/>
+                            <Button x:Name="btnSearch1" Content="Search" Width="60" Margin="5" Click="btnSearch1_Click"/>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Name="dgSubjects" AutoGenerateColumns="False" IsReadOnly="True" Grid.ColumnSpan="2">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Credit" Binding="{Binding Credit}"/>
+                            <DataGridTextColumn Header="Description" Binding="{Binding Description}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: COURSES -->
+            <TabItem Header="Courses">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Vertical" Margin="0 0 0 10">
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Course Title:" Width="100"/>
+                            <TextBox Width="150" Name="txtCourseTitle" ToolTip="Course Title" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Subject:" Width="100"/>
+                            <ComboBox Width="150" Name="cmbCourseSubject" ToolTip="Subject"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Teacher:" Width="100"/>
+                            <ComboBox Width="150" Name="cmbCourseTeacher" ToolTip="Teacher"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="Start Date:" Width="100"/>
+                            <DatePicker Width="150" Name="dpStartDate" ToolTip="Start Date"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Label Content="End Date:" Width="100"/>
+                            <DatePicker Width="150" Name="dpEndDate" ToolTip="End Date"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <Button x:Name="btnAddCourses" Content="Add" Width="60" Margin="5" Click="btnAddCourses_Click"/>
+                            <Button x:Name="btnUpdateCourses" Content="Update" Width="60" Margin="5" Click="btnUpdateCourses_Click"/>
+                            <Button x:Name="btnDeleteCourses" Content="Delete" Width="60" Margin="5" Click="btnDeleteCourses_Click"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0 5">
+                            <TextBox x:Name="txtCourses" Height="20" TextWrapping="Wrap" Width="127"/>
+                            <Button x:Name="btnSearch2" Content="Search" Width="60" Margin="5" Click="btnSearch2_Click"/>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Name="dgCourses" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Subject" Binding="{Binding Subject.Title}"/>
+                            <DataGridTextColumn Header="Teacher" Binding="{Binding Teacher.FullName}"/>
+                            <DataGridTextColumn Header="Start Date" Binding="{Binding StartDate}"/>
+                            <DataGridTextColumn Header="End Date" Binding="{Binding EndDate}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
